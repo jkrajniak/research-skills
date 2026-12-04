@@ -17,6 +17,9 @@ Repository = "https://github.com/jkrajniak/research-skills"
 [project.scripts]
 research-skills-tools = "research_skills_tools.cli:main"
 
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "README.md", "LICENSE"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
