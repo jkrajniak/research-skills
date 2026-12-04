@@ -64,16 +64,21 @@ Create the paper-consistency files in `<proj>-paper/` (see
 copied from `../../templates/paper_claims.md`, `paper_numbers.json`, and
 `paper_glossary.json`. Seed the first claim rows from the action brief.
 
-### 4. Add integrity check script
+### 4. Check evidence integrity
 
-Copy `../scripts/check_evidence_integrity.sh` from this plugin into
-`<proj>-research/scripts/`. It:
-- Reads SHA-256 entries from EVIDENCE_BASE.md
-- Runs `shasum -a 256 -c` against each pinned archive
-- Exits non-zero on any mismatch
+No scripts are copied into the workspace. Run the check from the research repo:
 
-Also copy `../scripts/build_numbers_tex.py` and
-`../scripts/check_paper_consistency.py` into `<proj>-paper/scripts/`.
+```bash
+cd <proj>-research
+uvx research-skills-tools==0.1.0 verify ..
+```
+
+It hashes every artifact pinned in EVIDENCE_BASE.md and exits non-zero on a
+mismatch, a missing file, or a pinned row it cannot read.
+
+An existing workspace may hold a copied `scripts/check_evidence_integrity.sh`.
+That script can pass without checking anything. Replace it with the command
+above and run the check again.
 
 ### 5. Copy templates
 

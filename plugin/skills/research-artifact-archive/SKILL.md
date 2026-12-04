@@ -69,7 +69,7 @@ the "Superseded" section of EVIDENCE_BASE.md.
 
 ```bash
 cd <proj>-research
-bash scripts/check_evidence_integrity.sh ..
+uvx research-skills-tools==0.1.0 verify ..
 ```
 
 ## Archive naming convention

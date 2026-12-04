@@ -50,3 +50,29 @@ def test_marketplace_source():
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
     assert manifest["version"] == market["metadata"]["version"] == "1.2.0"
     assert all((PLUGIN / s / "SKILL.md").is_file() for s in manifest["skills"])
+
+
+def plugin_markdown():
+    return [p for p in plugin_files() if p.suffix == ".md"]
+
+
+def test_no_script_references():
+    gone = re.compile(
+        r"check_evidence_integrity\.sh\s+\.\.|\.\./scripts/|check_paper_consistency|build_numbers_tex"
+        r"|make_change_excerpts|templates/(?:action_brief\.tex|revision_patch\.py)`? (?:from|to)\b"
+        r"|\.\./templates/(?:action_brief|revision_patch)"
+    )
+    hits = [(p.relative_to(PLUGIN).as_posix(), m[0]) for p in plugin_markdown() for m in gone.finditer(p.read_text())]
+    assert not hits
+
+
+def test_pinned_version_matches():
+    version = re.search(r'(?m)^version = "(.+)"$', (ROOT / "pyproject.toml").read_text())[1]
+    docs = plugin_markdown() + [ROOT / "README.md"]
+    pins = [v for p in docs for v in re.findall(r"research-skills-tools==([\w.]+)", p.read_text())]
+    assert len(pins) >= 8 and set(pins) == {version}
+
+
+def test_every_uvx_call_is_pinned():
+    docs = plugin_markdown() + [ROOT / "README.md"]
+    assert not [p for p in docs if re.search(r"uvx research-skills-tools(?!==)", p.read_text())]

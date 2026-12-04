@@ -38,7 +38,7 @@ a half-edited state. Detection is `research-paper-audit`; planning is
 
 ```bash
 mkdir -p work && cp main.tex bibliography.bib work/ && cp main.tex work/main.orig.tex
-python3 ../scripts/check_paper_consistency.py work/main.tex > work/audit_before.txt
+uvx research-skills-tools==0.1.0 check work/main.tex > work/audit_before.txt
 ```
 
 Read the whole source once (not just the lint output). Compile the original
@@ -77,7 +77,7 @@ EDITS with `sub()` and `block()` calls. Run it on the working copy.
 
 ### 4. Rebuild generated files and compile
 
-If the paper uses a numbers registry, rebuild it (`build_numbers_tex.py`),
+If the paper uses a numbers registry, rebuild it (`uvx research-skills-tools==0.1.0 numbers numbers.json numbers.tex`),
 then compile: `pdflatex`, `bibtex`, `pdflatex` twice. Required result: no
 undefined references or citations, no `[?]` in the PDF text
 (`pdftotext main.pdf - | grep -c '\?\?'`), and no new errors against the
@@ -86,13 +86,13 @@ baseline.
 ### 5. Re-audit and measure
 
 ```bash
-python3 ../scripts/check_paper_consistency.py main.tex \
+uvx research-skills-tools==0.1.0 check main.tex \
     --numbers numbers.json --glossary glossary.json --claims claims.md
 ```
 
 Triage each remaining WARN as real or false positive and say which. Count
 words before and after. Lint false positives you hit (labels read as prose,
-generated includes, notes in `.bib`) are bugs in the lint: fix the script.
+generated includes, notes in `.bib`) are bugs in the lint: report them in the change log.
 
 ### 6. Review your own diff adversarially
 

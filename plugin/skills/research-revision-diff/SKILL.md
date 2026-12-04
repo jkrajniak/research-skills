@@ -61,7 +61,7 @@ Run from the directory that holds `main.tex`, the `.bib`, and the figures
 (work on a scratch copy of the paper, not the repository):
 
 ```bash
-python3 ../scripts/make_change_excerpts.py old.tex main.tex --aux main.aux --out changes
+uvx research-skills-tools==0.1.0 diff old.tex main.tex --aux main.aux --out changes
 ```
 
 Writes `changes_blue.tex/.pdf` and `changes_excerpts.tex/.pdf`. `--context N`
@@ -83,9 +83,9 @@ not depend on line numbers of the generated preamble.
 
 - **`latexdiff --flatten` after compiling** pulls the generated `main.bbl` in
   and breaks on `\csname` inside it. Do not flatten a directory that holds a
-  compiled `.bbl`; the script does not use `--flatten`.
+  compiled `.bbl`; `diff` does not use `--flatten`.
 - **Excerpt blocks are paragraphs.** A table, figure, or list that contains a
-  change comes in whole, because the script never cuts an environment in
+  change comes in whole, because `diff` never cuts an environment in
   half. A few excerpts are therefore longer than one paragraph.
 - **A fully deleted paragraph shows nothing** in the blue views. List removed
   passages from the strike-through diff or the change log instead.
