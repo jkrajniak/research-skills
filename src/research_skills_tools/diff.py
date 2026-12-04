@@ -13,7 +13,7 @@ and, if a TeX engine is found (latexmk, pdflatex, or tectonic), the PDFs.
 Needs `latexdiff` on PATH. Standard library only.
 
 Usage:
-    make_change_excerpts.py OLD.tex NEW.tex [--aux NEW.aux] [--context 1]
+    research-skills-tools diff OLD.tex NEW.tex [--aux NEW.aux] [--context 1]
                             [--out changes] [--no-compile]
 
 NEW.aux (from a compile of NEW.tex) is optional but recommended: it supplies
@@ -137,15 +137,15 @@ def compile_tex(path):
         print(r.stdout[-1500:], r.stderr[-1500:])
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="research-skills-tools diff", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("old")
     ap.add_argument("new")
     ap.add_argument("--aux", help="NEW.aux from a compile of NEW.tex")
     ap.add_argument("--context", type=int, default=1, help="paragraphs kept around each change (default 1)")
     ap.add_argument("--out", default="changes", help="output file prefix (default: changes)")
     ap.add_argument("--no-compile", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     new_dir = Path(a.new).resolve().parent
     full = blue_only(run_latexdiff(a.old, a.new))
@@ -166,4 +166,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
