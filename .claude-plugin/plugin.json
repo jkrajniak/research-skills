@@ -18,5 +18,6 @@
     "./skills/research-manuscript-revision",
     "./skills/research-revision-diff",
     "./skills/research-peer-review"
-  ]
+  ],
+  "homepage": "https://github.com/jkrajniak/research-skills"
 }

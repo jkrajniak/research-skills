@@ -1,7 +1,7 @@
 ---
 name: research-peer-review
 description: Use when asked to referee or peer review someone else's manuscript, write a reviewer report, comments to the authors or a confidential note to the editor, or pick a review recommendation. Not for auditing your own draft (research-paper-audit).
-allowed-tools: [Read, Write, Edit, Bash, Grep, WebSearch]
+allowed-tools: [Read, Grep]
 ---
 
 # Research Peer Review

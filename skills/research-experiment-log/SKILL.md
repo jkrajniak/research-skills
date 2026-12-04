@@ -1,7 +1,7 @@
 ---
 name: research-experiment-log
 description: Creates a dated experiment note before and after a non-trivial run, recording the exact command, code commit, outputs, and interpretation. Use before starting a non-trivial run, after a run completes, or when a run is blocked and the reason needs to be on record.
-allowed-tools: [Read, Write, Bash]
+allowed-tools: [Read]
 ---
 
 # Research Experiment Log

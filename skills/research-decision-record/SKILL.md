@@ -1,7 +1,7 @@
 ---
 name: research-decision-record
 description: Creates a dated ADR-style decision record for a parameter, baseline, or methodology choice that affects how results are interpreted. Use when a trade-off is made that a future reader or reviewer might question, or when a previous decision is superseded.
-allowed-tools: [Read, Write]
+allowed-tools: [Read]
 ---
 
 # Research Decision Record

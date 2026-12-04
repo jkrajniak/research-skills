@@ -1,7 +1,7 @@
 ---
 name: research-revision-diff
 description: Builds a readable change view of a revised LaTeX manuscript for co-authors and reviewers, with additions in blue, deleted text removed, and optionally only the changed paragraphs with one paragraph of context before and after. Use when a resubmission needs a marked-up copy, when co-authors ask "what changed since submission", or when a classic strike-through latexdiff is too noisy to read.
-allowed-tools: [Read, Bash, Grep]
+allowed-tools: [Read, Grep]
 ---
 
 # Research Revision Diff

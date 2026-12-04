@@ -1,7 +1,7 @@
 ---
 name: research-project-init
 description: Bootstraps the standard four-repo research workspace (code / paper / private research notebook / large artifacts) used across ML/OR/computational-science projects. Use once a new research project has a one-page action brief with buy-in (see research-action-brief), or when an existing project's notes, code, and manuscript are tangled together in one repo and need separating.
-allowed-tools: [Read, Write, Bash]
+allowed-tools: [Read]
 ---
 
 # Research Project Init

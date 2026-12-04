@@ -1,7 +1,7 @@
 ---
 name: research-paper-outline
 description: Plans a manuscript before drafting by building a claim ledger (each claim, its evidence, its one home section), a numbers registry, and a glossary, so every fact is stated once and every number comes from one source. Use before writing or restructuring a paper, when turning experiment notes into a draft, or when a draft has grown repetitive and its numbers no longer agree. Write the Abstract, Summary, and Conclusions last, from the ledger.
-allowed-tools: [Read, Write, Bash]
+allowed-tools: [Read]
 ---
 
 # Research Paper Outline

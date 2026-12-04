@@ -1,7 +1,7 @@
 ---
 name: research-paper-audit
 description: Audits a draft manuscript for repeated content, numbers that disagree between text, tables, and figures, terminology drift, overclaiming, and edit debris, using a lint script plus a semantic read. Use after each drafting or revision round and before submission or sending a draft to co-authors. Works on LaTeX; best with a numbers registry and claim ledger from research-paper-outline.
-allowed-tools: [Read, Write, Edit, Bash, Grep]
+allowed-tools: [Read, Grep]
 ---
 
 # Research Paper Audit

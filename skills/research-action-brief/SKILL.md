@@ -1,7 +1,7 @@
 ---
 name: research-action-brief
 description: Lays out a one-page, circulable action brief — the standard way to start a new scientific research project, and also the short form of an existing longer proposal, built for a collaborator to skim in two minutes. Use when kicking off a new project and you want alignment and inputs before committing to workspace scaffolding or a full proposal, or when an existing longer proposal or plan needs a version other people will actually read.
-allowed-tools: [Read, Write, Bash]
+allowed-tools: [Read]
 ---
 
 # Research Action Brief

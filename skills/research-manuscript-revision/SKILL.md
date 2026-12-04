@@ -1,7 +1,7 @@
 ---
 name: research-manuscript-revision
 description: Runs a safe revision pass on an existing manuscript that has inline author or reviewer notes and consistency problems, by triaging every note, applying edits as an all-or-nothing script on a working copy, verifying with a compile and the audit lint, and delivering a change log that separates what was fixed from what only the author can answer. Use when a draft is full of "% XX:" comments, repetition, or misaligned numbers and you are asked to clean it up, or after research-paper-audit has produced findings to apply.
-allowed-tools: [Read, Write, Edit, Bash, Grep]
+allowed-tools: [Read, Grep]
 ---
 
 # Research Manuscript Revision

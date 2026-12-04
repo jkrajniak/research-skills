@@ -1,7 +1,7 @@
 ---
 name: research-artifact-archive
 description: Packages a run's outputs into a tamper-evident, reproducible, timestamped archive with a SHA-256 checksum, and registers it in the artifact index. Use after any benchmark/experiment run whose outputs will back a paper claim, or when a run completes and results must be preserved before the next run overwrites them.
-allowed-tools: [Read, Write, Bash]
+allowed-tools: [Read]
 ---
 
 # Research Artifact Archive
