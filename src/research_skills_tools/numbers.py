@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate numbers.tex from the paper's numbers.json registry.
 
-    python3 scripts/build_numbers_tex.py paper/numbers.json paper/numbers.tex
+    research-skills-tools numbers paper/numbers.json paper/numbers.tex
 
 Every entry becomes a value the manuscript pulls in with \\num{key}, so a
 number is typed once (in the registry) and cannot drift between sections.
@@ -40,10 +40,10 @@ def render(entry):
 
 
 def main(argv):
-    if len(argv) != 3:
+    if len(argv) != 2:
         print(__doc__)
         return 2
-    src, dst = Path(argv[1]), Path(argv[2])
+    src, dst = Path(argv[0]), Path(argv[1])
     registry = json.loads(src.read_text())
     problems = []
     lines = [
@@ -74,4 +74,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main(sys.argv[1:]))

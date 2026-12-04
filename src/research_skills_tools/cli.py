@@ -1,9 +1,9 @@
 """Entry point: dispatch to one subcommand."""
 import sys
 
-from . import verify
+from . import check, numbers, verify
 
-COMMANDS = {"verify": verify.main}
+COMMANDS = {"check": check.main, "numbers": numbers.main, "verify": verify.main}
 
 
 def main(argv=None):

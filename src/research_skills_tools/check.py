@@ -3,7 +3,7 @@
 numbers that drift, facts told in several sections, terminology drift,
 edit debris, and unresolved references.
 
-    python3 scripts/check_paper_consistency.py main.tex \
+    research-skills-tools check main.tex \
         [--numbers numbers.json] [--glossary glossary.json] \
         [--claims claims.md] [--strict] [--json]
 
@@ -407,8 +407,8 @@ def check_claims(path, labels, fnd):
 # ---------------------------------------------------------------- main
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="research-skills-tools check", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("tex")
     ap.add_argument("--numbers")
     ap.add_argument("--glossary")
@@ -417,7 +417,7 @@ def main():
     ap.add_argument("--repeat-sections", type=int, default=3)
     ap.add_argument("--strict", action="store_true", help="exit 1 on WARN too")
     ap.add_argument("--json", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     rows = assign_sections(load_tex(a.tex))
     if not rows:
