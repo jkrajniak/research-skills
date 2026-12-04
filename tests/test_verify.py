@@ -41,7 +41,7 @@ def test_wrong_hash_fails(ws, capsys):
 def test_right_hash_passes(ws, path, capsys):
     ws.evidence(row(path, ws.sha))
     assert main(["verify"]) == 0
-    assert "1/1" in capsys.readouterr().out
+    assert "1 OK, 0 superseded and absent, 0 failed" in capsys.readouterr().out
 
 
 def test_uppercase_hash_passes(ws):
@@ -111,3 +111,43 @@ def test_missing_evidence_file(ws, capsys):
 def test_unknown_command(capsys):
     assert main(["nonsense"]) == 2
     assert "usage" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        f"Final | `../p-artifacts/a.tar.gz` | `{BAD}` | ok\n",
+        "> " + row("p-artifacts/a.tar.gz", BAD),
+        "- " + row("p-artifacts/a.tar.gz", BAD),
+        "\ufeff" + row("p-artifacts/a.tar.gz", BAD),
+    ],
+    ids=["no-leading-pipe", "blockquote", "list-item", "bom"],
+)
+def test_row_variants_are_still_checked(ws, text, capsys):
+    ws.evidence(text)
+    assert main(["verify"]) == 1
+    assert "MISMATCH" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "## Superseded\n\nCurrent\n=======\n" + row("p-artifacts/gone.tar.gz", BAD),
+        "## Superseded\n\nCurrent\n-------\n" + row("p-artifacts/gone.tar.gz", BAD),
+        "# Superseded and current evidence\n" + row("p-artifacts/gone.tar.gz", BAD),
+        "| Final | `p-artifacts/gone.tar.gz` | `" + BAD + "` | replaces v1 (superseded) |\n",
+    ],
+    ids=["setext-h1", "setext-h2", "document-title", "note-cell"],
+)
+def test_live_row_is_not_treated_as_superseded(ws, text, capsys):
+    ws.evidence(text)
+    assert main(["verify"]) == 1
+    assert "MISSING" in capsys.readouterr().out
+
+
+def test_summary_does_not_count_absent_rows_as_passed(ws, capsys):
+    ws.evidence(row("p-artifacts/a.tar.gz", ws.sha) + "## Superseded\n" + row("p-artifacts/gone.tar.gz", BAD))
+    assert main(["verify"]) == 0
+    out = capsys.readouterr().out
+    assert "1 OK, 1 superseded and absent, 0 failed" in out
+    assert "passed" not in out

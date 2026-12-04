@@ -63,7 +63,8 @@ The claim IDs come from `<proj>-paper/claims.md` (see
 `research-paper-audit`, which sentences this archive backs.
 
 Mark older superseded entries with `(superseded)` and move them to
-the "Superseded" section of EVIDENCE_BASE.md.
+the "Superseded" section of EVIDENCE_BASE.md. Keep that `## Superseded`
+section last, and add new pins to the table above it.
 
 ### 6. Verify integrity
 
