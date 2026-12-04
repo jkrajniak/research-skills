@@ -12,7 +12,7 @@
     {
       "name": "research-skills",
       "description": "Eleven skills for reproducible computational research: action brief, project init, experiment logs, decision records, artifact archiving, debugging discipline, paper outline, paper audit, manuscript revision, revision diff, peer review",
-      "source": "./",
+      "source": "./plugin",
       "strict": true
     }
   ]

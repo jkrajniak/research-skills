@@ -65,7 +65,8 @@ rewritten from the headline claims (`research-paper-outline`'s ledger).
 
 ### 3. Write the patch script
 
-Copy `../templates/revision_patch.py` to the working directory and fill in
+In the working directory, run
+`uvx research-skills-tools==0.1.0 template revision-patch` and fill in
 EDITS with `sub()` and `block()` calls. Run it on the working copy.
 
 - Match on the **smallest unique snippet**; for lines carrying long notes use
@@ -102,7 +103,7 @@ Revert or add a TODO where the answer is yes.
 
 ### 7. Deliver
 
-Use `../templates/revision_changelog.md`. Its two closing sections are the
+Use `../../templates/revision_changelog.md`. Its two closing sections are the
 point: **Needs the author** (questions only they can answer) and **Please
 verify** (anything from memory or inferred, and anything outside the source,
 such as figure legends). Send the edited source, bibliography, registry files,

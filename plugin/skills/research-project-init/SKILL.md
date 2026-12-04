@@ -61,7 +61,7 @@ artifact archives back each paper claim (fill in as experiments complete).
 
 Create the paper-consistency files in `<proj>-paper/` (see
 `research-paper-outline`): `claims.md`, `numbers.json`, `glossary.json`,
-copied from `../templates/paper_claims.md`, `paper_numbers.json`, and
+copied from `../../templates/paper_claims.md`, `paper_numbers.json`, and
 `paper_glossary.json`. Seed the first claim rows from the action brief.
 
 ### 4. Add integrity check script
@@ -77,9 +77,12 @@ Also copy `../scripts/build_numbers_tex.py` and
 
 ### 5. Copy templates
 
-Copy `../templates/experiment_note.md`, `../templates/decision_record.md`,
-and `../templates/action_brief.tex` from this plugin into
-`<proj>-research/templates/`.
+Copy `../../templates/experiment_note.md` and `../../templates/decision_record.md`
+from this plugin into `<proj>-research/templates/`, and add the brief skeleton:
+
+```bash
+uvx research-skills-tools==0.1.0 template action-brief -o <proj>-research/templates/action_brief.tex
+```
 
 ### 6. Init git repos (not artifacts/)
 

@@ -23,7 +23,7 @@ exists. Then `research-paper-audit` can check the draft mechanically.
 
 ### 1. Build the claim ledger
 
-Copy `../templates/paper_claims.md` to `<proj>-paper/claims.md`. Seed it from
+Copy `../../templates/paper_claims.md` to `<proj>-paper/claims.md`. Seed it from
 the action brief (`research-action-brief`): the question and each stage's
 result become the first claims. One row per claim:
 
@@ -38,7 +38,7 @@ was found. The Conclusions must be able to say how many there are.
 
 ### 2. Build the numbers registry
 
-Copy `../templates/paper_numbers.json` to `<proj>-paper/numbers.json`. Add one
+Copy `../../templates/paper_numbers.json` to `<proj>-paper/numbers.json`. Add one
 entry for every number a claim uses: value, format, unit, `source` (the
 experiment note), and the archive `sha256`. When two runs give two values for
 the "same" quantity (single run vs. seed mean), give them **two keys** and
@@ -61,7 +61,7 @@ single table may stay literal.
 
 ### 3. Fix the vocabulary
 
-Copy `../templates/paper_glossary.json` to `<proj>-paper/glossary.json`.
+Copy `../../templates/paper_glossary.json` to `<proj>-paper/glossary.json`.
 
 - **One name per concept**; list the variants you have already caught
   yourself using as `banned`.
