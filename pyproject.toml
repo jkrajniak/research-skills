@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-skills-tools"
+version = "0.1.0"
+description = "Command-line tools for reproducible research: paper consistency checks, numbers registry, revision diffs, and evidence integrity."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/jkrajniak/research-skills"
+
+[project.scripts]
+research-skills-tools = "research_skills_tools.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
