@@ -151,3 +151,23 @@ def test_summary_does_not_count_absent_rows_as_passed(ws, capsys):
     out = capsys.readouterr().out
     assert "1 OK, 1 superseded and absent, 0 failed" in out
     assert "passed" not in out
+
+
+def test_non_utf8_evidence_file_fails_cleanly(tmp_path, capsys):
+    evidence = tmp_path / "EVIDENCE_BASE.md"
+    evidence.write_bytes(b"| r\xe9le | x |\n")
+    assert main(["verify", str(tmp_path), "--evidence", str(evidence)]) == 1
+    assert "cannot read" in capsys.readouterr().err
+
+
+def test_unreadable_evidence_file_fails_cleanly(tmp_path, capsys, monkeypatch):
+    from pathlib import Path
+
+    def deny(*args, **kwargs):
+        raise PermissionError(13, "Permission denied")
+
+    evidence = tmp_path / "EVIDENCE_BASE.md"
+    evidence.write_text("x")
+    monkeypatch.setattr(Path, "read_text", deny)
+    assert main(["verify", str(tmp_path), "--evidence", str(evidence)]) == 1
+    assert "cannot read" in capsys.readouterr().err

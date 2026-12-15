@@ -90,9 +90,15 @@ def main(argv):
         print(f"{evidence} not found (run from the <proj>-research repo)", file=sys.stderr)
         return 1
 
+    try:
+        text = evidence.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"cannot read {evidence}: {e}", file=sys.stderr)
+        return 1
+
     root = Path(a.workspace_root)
     ok = gone = failures = 0
-    for path, sha, superseded in pinned_rows(evidence.read_text(encoding="utf-8-sig")):
+    for path, sha, superseded in pinned_rows(text):
         target = resolve(path, root)
         if target is None or not SHA256.fullmatch(sha):
             print(f"UNPARSEABLE  {path or '(no path)'}")

@@ -22,5 +22,8 @@ def main(argv):
     except FileExistsError:
         print(f"{target} already exists; not overwriting", file=sys.stderr)
         return 1
+    except OSError as e:
+        print(f"cannot write {target}: {e.strerror}", file=sys.stderr)
+        return 1
     print(f"wrote {target}")
     return 0

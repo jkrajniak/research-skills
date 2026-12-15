@@ -84,3 +84,9 @@ def test_diff_with_real_latexdiff(tmp_path, packages):
         out = (tmp_path / name).read_text()
         assert "color{blue} #1" in out
         assert "color{red}" not in out
+
+
+def test_template_into_missing_folder(tmp_path, capsys):
+    target = tmp_path / "nope" / "brief.tex"
+    assert main(["template", "action-brief", "-o", str(target)]) == 1
+    assert "cannot write" in capsys.readouterr().err

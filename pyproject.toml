@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "research-skills-tools"
 version = "0.1.0"
 description = "Command-line tools for reproducible research: paper consistency checks, numbers registry, revision diffs, and evidence integrity."
-readme = "README.md"
+readme = "PYPI.md"
 requires-python = ">=3.9"
 license = "MIT"
 dependencies = []
@@ -18,7 +18,7 @@ Repository = "https://github.com/jkrajniak/research-skills"
 research-skills-tools = "research_skills_tools.cli:main"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "README.md", "LICENSE"]
+only-include = ["src", "PYPI.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
