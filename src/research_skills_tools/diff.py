@@ -41,13 +41,16 @@ def run_latexdiff(old, new):
 
 def blue_only(tex):
     """Show additions in blue, drop deletions."""
-    tex = re.sub(r"^\\providecommand\{\\DIFaddtex\}.*$",
-                 r"\\providecommand{\\DIFaddtex}[1]{{\\protect\\color{blue} #1}}",
-                 tex, count=1, flags=re.M)
-    tex = re.sub(r"^\\providecommand\{\\DIFdeltex\}.*$",
-                 r"\\providecommand{\\DIFdeltex}[1]{}", tex, count=1, flags=re.M)
-    if "\\DIFaddtex}[1]{{\\protect\\color{blue} #1}}" not in tex:
-        sys.exit("could not patch DIFaddtex; latexdiff preamble changed?")
+    # With hyperref, latexdiff puts the markup in \DIFaddtex and \DIFdeltex and
+    # makes \DIFadd and \DIFdel wrappers around them. Without it, the markup is
+    # in \DIFadd and \DIFdel themselves.
+    suffix = "tex" if "\\providecommand{\\DIFaddtex}" in tex else ""
+    for name, body in (("DIFadd", "{{\\protect\\color{blue} #1}}"), ("DIFdel", "{}")):
+        macro = "\\providecommand{\\%s%s}" % (name, suffix)
+        new = macro + "[1]" + body
+        tex, n = re.subn("^" + re.escape(macro) + ".*$", lambda _: new, tex, count=1, flags=re.M)
+        if not n:
+            sys.exit("could not patch %s%s; latexdiff preamble changed?" % (name, suffix))
     return tex
 
 
