@@ -2,8 +2,7 @@
   "name": "research-skills",
   "metadata": {
     "description": "Skills for running computational research projects reproducibly with Claude Code: start with a one-page action brief, bootstrap the workspace, keep every run, decision, and result traceable, then write a consistent paper from a claim ledger and numbers registry.",
-    "version": "1.2.0",
-    "homepage": "https://github.com/jkrajniak/research-skills"
+    "version": "1.3.0"
   },
   "owner": {
     "name": "Jakub Krajniak",
@@ -13,7 +12,7 @@
     {
       "name": "research-skills",
       "description": "Eleven skills for reproducible computational research: action brief, project init, experiment logs, decision records, artifact archiving, debugging discipline, paper outline, paper audit, manuscript revision, revision diff, peer review",
-      "source": "./",
+      "source": "./plugin",
       "strict": true
     }
   ]
