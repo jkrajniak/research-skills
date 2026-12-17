@@ -50,9 +50,11 @@ Append to `<proj>-research/artifacts_index.md`:
 | YYYY-MM-DD | <short description> | `<relative path from workspace>` | `<git commit SHA>` | `<sha256 hash>` | <notes: what's inside, what it supersedes> |
 ```
 
-### 5. (Optional) Pin in EVIDENCE_BASE.md
+### 5. (Optional) Pin in `experiments/EVIDENCE_BASE.md`
 
-If this archive will be the source for paper numbers:
+If this archive will be the source for paper numbers, add a row to
+`<proj>-research/experiments/EVIDENCE_BASE.md`. That is the file the
+integrity check in step 6 reads:
 
 ```markdown
 | <role, e.g. "Final benchmark archive"> | `<path>` | `<sha256>` | ✓ YYYY-MM-DD | <claim IDs, e.g. C3, C7> |
