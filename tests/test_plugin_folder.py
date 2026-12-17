@@ -25,7 +25,8 @@ def test_text_size_under_500k():
 
 
 def test_allowed_tools_read_only():
-    assert len(SKILLS) == 10
+    listed = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())["skills"]
+    assert sorted(Path(s).name for s in listed) == sorted(p.parent.name for p in SKILLS)
     for skill in SKILLS:
         m = re.search(r"(?m)^allowed-tools: \[(.*)\]$", skill.read_text())
         if m:
@@ -48,7 +49,7 @@ def test_marketplace_source():
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
     assert [p["source"] for p in market["plugins"]] == ["./plugin"]
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
-    assert manifest["version"] == market["metadata"]["version"] == "1.2.0"
+    assert manifest["version"] == market["metadata"]["version"] == "1.3.0"
     assert all((PLUGIN / s / "SKILL.md").is_file() for s in manifest["skills"])
 
 

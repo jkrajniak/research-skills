@@ -2,7 +2,7 @@
   "name": "research-skills",
   "metadata": {
     "description": "Skills for running computational research projects reproducibly with Claude Code: start with a one-page action brief, bootstrap the workspace, keep every run, decision, and result traceable, then write a consistent paper from a claim ledger and numbers registry.",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "owner": {
     "name": "Jakub Krajniak",
