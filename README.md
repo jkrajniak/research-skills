@@ -1,4 +1,4 @@
-# research-skills
+# research-workflow
 
 Eleven [Claude Code](https://claude.com/claude-code) skills for running a computational research project reproducibly: the workspace layout, logging, and evidence-tracking habits that make a six-month-old result explainable again, and the paper-writing habits that keep the manuscript consistent with that evidence (one home per fact, one source per number).
 
@@ -46,7 +46,7 @@ None of these are specific to one field. They came out of computational-physics 
 As a Claude Code plugin:
 
 ```
-/plugin install research-skills --marketplace jkrajniak/research-skills
+/plugin install research-workflow --marketplace jkrajniak/research-skills
 ```
 
 Or copy a single skill into a project's `.claude/skills/` (or `~/.claude/skills/`):
