@@ -1,1 +1,1 @@
-"""Command-line tools for the research-skills plugin."""
+"""Command-line tools for the research-workflow plugin."""

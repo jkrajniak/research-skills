@@ -1,7 +1,7 @@
 # research-skills-tools
 
 Command-line tools for reproducible research with LaTeX manuscripts. They are
-the companion to the [research-skills](https://github.com/jkrajniak/research-skills)
+the companion to the [research-workflow](https://github.com/jkrajniak/research-skills)
 plugin for Claude Code, and also work on their own.
 
 Python 3.9+, no Python dependencies.

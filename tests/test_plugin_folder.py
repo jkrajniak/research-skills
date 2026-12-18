@@ -77,3 +77,9 @@ def test_pinned_version_matches():
 def test_every_uvx_call_is_pinned():
     docs = plugin_markdown() + [ROOT / "README.md"]
     assert not [p for p in docs if re.search(r"uvx research-skills-tools(?!==)", p.read_text())]
+
+
+def test_plugin_name_matches_marketplace():
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
+    market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
+    assert manifest["name"] == market["plugins"][0]["name"] == "research-workflow"
